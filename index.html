@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urja Prajapati — Web Designer & CRO Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080808;
+  --bg2:#0f0f0f;
+  --bg3:#141414;
+  --accent:#FF5C35;
+  --accent2:#FF8C69;
+  --gold:#F5C542;
+  --white:#F5F5F0;
+  --gray:#888880;
+  --border:rgba(255,255,255,0.07);
+  --glow:rgba(255,92,53,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s ease,width 0.3s,height 0.3s,background 0.3s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(255,92,53,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.18s ease,width 0.3s,height 0.3s,opacity 0.3s}
+.cursor.hover{width:20px;height:20px}
+.cursor-ring.hover{width:60px;height:60px;opacity:0.5}
+
+/* ── NOISE OVERLAY ── */
+.noise{position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--white);text-decoration:none;letter-spacing:-0.5px}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-decoration:none;font-weight:500;transition:color 0.3s;font-family:'JetBrains Mono',monospace}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;background:var(--accent);color:white;text-decoration:none;font-size:12px;font-weight:600;border-radius:3px;letter-spacing:0.5px;transition:all 0.3s}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:all 0.3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;inset:0;top:70px;background:rgba(8,8,8,0.98);backdrop-filter:blur(20px);z-index:499;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:-1px;transition:color 0.3s}
+.mobile-menu a:hover{color:var(--accent)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-canvas{position:absolute;inset:0;pointer-events:none}
+.hero-inner{max-width:1300px;margin:0 auto;width:100%;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--border);border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--gray);margin-bottom:36px;opacity:0;animation:fadeUp 0.8s ease 0.2s forwards}
+.hero-badge .dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+
+h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(52px,9vw,130px);font-weight:800;line-height:0.92;letter-spacing:-3px;margin-bottom:36px;opacity:0;animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.35s forwards}
+h1.hero-title .line1{display:block}
+h1.hero-title .line2{display:block;color:var(--accent);font-style:italic}
+h1.hero-title .line3{display:block;color:var(--gray);font-size:0.55em;letter-spacing:-1px;font-weight:600}
+
+.hero-desc{max-width:580px;font-size:clamp(15px,1.4vw,18px);color:var(--gray);line-height:1.8;margin-bottom:48px;font-weight:300;opacity:0;animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s forwards}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.65s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:var(--accent);color:white;text-decoration:none;font-weight:600;font-size:14px;border-radius:4px;transition:all 0.3s;letter-spacing:0.3px}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,92,53,0.3)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:transparent;color:var(--white);text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--border);border-radius:4px;transition:all 0.3s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+
+.hero-stats{display:flex;gap:0;margin-top:80px;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:600px;opacity:0;animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.8s forwards}
+.stat{flex:1;padding:28px 24px;border-right:1px solid var(--border);text-align:center;transition:background 0.3s}
+.stat:last-child{border-right:none}
+.stat:hover{background:rgba(255,92,53,0.05)}
+.stat-n{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--white);display:block;line-height:1;letter-spacing:-1px}
+.stat-l{font-size:11px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:6px;display:block;font-family:'JetBrains Mono',monospace}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s ease 1.4s forwards}
+.scroll-hint span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(180deg,var(--accent),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── SECTIONS ── */
+section{padding:110px 5%}
+.sec-inner{max-width:1300px;margin:0 auto}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.sec-label::before{content:'';width:32px;height:1px;background:var(--accent);flex-shrink:0}
+h2.sec-title{font-family:'Syne',sans-serif;font-size:clamp(38px,6vw,72px);font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:64px}
+
+/* ── ABOUT ── */
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.about-text p{font-size:16px;color:var(--gray);line-height:1.9;margin-bottom:22px;font-weight:300}
+.about-text p strong{color:var(--white);font-weight:600}
+.about-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:38px;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+.about-card h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:28px;letter-spacing:-0.5px}
+.c-item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.c-item:last-child{border-bottom:none;padding-bottom:0}
+.c-ico{width:38px;height:38px;border-radius:8px;background:rgba(255,92,53,0.12);border:1px solid rgba(255,92,53,0.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.c-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:3px;font-family:'JetBrains Mono',monospace}
+.c-val,.c-val a{font-size:14px;color:var(--white);text-decoration:none;font-weight:500;transition:color 0.2s}
+.c-val a:hover{color:var(--accent)}
+
+/* ── SKILLS ── */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.sk{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:30px;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);cursor:default}
+.sk::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 60% 0,rgba(255,92,53,0.08),transparent 70%);opacity:0;transition:opacity 0.4s}
+.sk:hover{border-color:rgba(255,92,53,0.3);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.sk:hover::after{opacity:1}
+.sk-num{font-family:'Syne',sans-serif;font-size:60px;font-weight:800;color:rgba(255,255,255,0.03);position:absolute;top:10px;right:16px;line-height:1;letter-spacing:-2px;transition:color 0.4s}
+.sk:hover .sk-num{color:rgba(255,92,53,0.06)}
+.sk-cat{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sk-name{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:18px;letter-spacing:-0.3px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:11px;padding:4px 11px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--gray);transition:all 0.3s}
+.sk:hover .tag{background:rgba(255,92,53,0.1);border-color:rgba(255,92,53,0.2);color:var(--accent2)}
+
+/* ── PROJECTS ── */
+.projects{background:var(--bg2)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.proj-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);cursor:pointer;position:relative;group:true}
+.proj-card:hover{transform:translateY(-10px);border-color:rgba(255,92,53,0.35);box-shadow:0 32px 80px rgba(0,0,0,0.5)}
+.proj-thumb{width:100%;height:210px;position:relative;overflow:hidden;background:#111}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);filter:brightness(0.85)}
+.proj-card:hover .proj-thumb img{transform:scale(1.06);filter:brightness(1)}
+.proj-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.9) 0%,rgba(8,8,8,0.3) 50%,transparent 100%);opacity:0;transition:opacity 0.4s;display:flex;align-items:flex-end;padding:20px}
+.proj-card:hover .proj-overlay{opacity:1}
+.visit-btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:white;padding:8px 18px;border-radius:50px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.3px;transition:background 0.2s}
+.visit-btn:hover{background:var(--accent2)}
+.proj-body{padding:22px 26px 26px}
+.proj-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:7px}
+.proj-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px;letter-spacing:-0.3px}
+.proj-domain{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray)}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ptag{font-size:10px;padding:3px 10px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--gray)}
+
+/* ── EXPERIENCE ── */
+.exp-wrap{position:relative;max-width:900px}
+.exp-wrap::before{content:'';position:absolute;left:0;top:14px;width:1px;height:calc(100% - 28px);background:linear-gradient(180deg,var(--accent) 0%,var(--border) 100%)}
+.exp-item{padding-left:50px;margin-bottom:68px;position:relative;opacity:0;transform:translateX(-20px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.exp-item.vis{opacity:1;transform:translateX(0)}
+.exp-item::before{content:'';position:absolute;left:-5px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 0 6px rgba(255,92,53,0.3),0 0 20px rgba(255,92,53,0.4)}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+.exp-role{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:4px;letter-spacing:-0.5px}
+.exp-co{font-size:14px;color:var(--gray);margin-bottom:18px;font-weight:500}
+.exp-list{list-style:none}
+.exp-list li{font-size:14px;color:var(--gray);line-height:1.7;padding-left:20px;margin-bottom:9px;position:relative;font-weight:300}
+.exp-list li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:12px}
+
+/* ── CERTS ── */
+.certs{background:var(--bg2)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.cert{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:24px 28px;display:flex;align-items:center;gap:18px;transition:all 0.3s}
+.cert:hover{border-color:rgba(255,92,53,0.3);transform:translateY(-3px)}
+.cert-ico{font-size:28px;flex-shrink:0}
+.cert-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.cert-src{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray)}
+
+/* ── CTA ── */
+.cta-sec{text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,92,53,0.08),transparent 70%);pointer-events:none}
+.cta-sec h2{max-width:700px;margin:0 auto 24px}
+.cta-sec p{font-size:18px;color:var(--gray);margin-bottom:48px;max-width:460px;margin-left:auto;margin-right:auto;font-weight:300}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:40px 5%;text-align:center;color:var(--gray);font-size:12px;letter-spacing:0.5px;font-family:'JetBrains Mono',monospace}
+
+/* ── FADE IN ── */
+.fi{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.fi.vis{opacity:1;transform:translateY(0)}
+.fi:nth-child(2){transition-delay:0.1s}.fi:nth-child(3){transition-delay:0.2s}.fi:nth-child(4){transition-delay:0.3s}.fi:nth-child(5){transition-delay:0.4s}.fi:nth-child(6){transition-delay:0.5s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:640px){
+  .hero-stats{flex-direction:column;border-radius:12px}
+  .stat{border-right:none;border-bottom:1px solid var(--border);padding:20px}
+  .stat:last-child{border-bottom:none}
+  h1.hero-title{letter-spacing:-1.5px}
+  .proj-grid{grid-template-columns:1fr}
+  .exp-wrap::before{left:0}
+  .exp-item{padding-left:36px}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Urja<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:urjaprajapati1999@gmail.com" class="nav-cta" style="display:flex" id="navCta">Hire Me →</a>
+  <div class="hamburger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#projects" onclick="toggleMenu()">Projects</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="mailto:urjaprajapati1999@gmail.com" style="color:var(--accent)" onclick="toggleMenu()">Hire Me →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for Opportunities
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">Urja</span>
+      <span class="line2">Prajapati</span>
+      <span class="line3">Web Designer &amp; CRO Specialist</span>
+    </h1>
+    <p class="hero-desc">Crafting high-performing, conversion-focused websites that blend stunning design with data-driven strategy. Specialized in WordPress, Elementor, Figma, and A/B testing — 4+ years of proven results.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work ↓</a>
+      <a href="mailto:urjaprajapati1999@gmail.com" class="btn-ghost">Get In Touch →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">4+</span><span class="stat-l">Years Exp.</span></div>
+      <div class="stat"><span class="stat-n">50+</span><span class="stat-l">Sites Built</span></div>
+      <div class="stat"><span class="stat-n">20%</span><span class="stat-l">Avg. Lift</span></div>
+      <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Satisfaction</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sec-inner">
+    <div class="sec-label">01 — About Me</div>
+    <h2 class="sec-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text fi">
+        <p>I'm a <strong>WordPress Web Designer and Frontend Developer</strong> with over 4 years of experience creating responsive, high-performing websites that don't just look great — they convert.</p>
+        <p>My expertise lies in <strong>Elementor, Figma-to-code workflows, and CRO strategy</strong>. I specialize in turning design concepts into pixel-perfect, production-ready websites while optimizing for Core Web Vitals, accessibility, and SEO.</p>
+        <p>I leverage <strong>A/B testing, heatmap analysis, and behavior analytics</strong> (Hotjar, Clarity, Mouseflow) to uncover UX friction points and drive measurable improvements in conversion rates and user engagement.</p>
+        <p>Whether building landing pages, full websites, or running multivariate tests, I combine design thinking with technical execution to deliver results aligned with business goals.</p>
+      </div>
+      <div class="about-card fi" id="contact">
+        <h3>Let's Connect</h3>
+        <div class="c-item">
+          <div class="c-ico">📧</div>
+          <div><div class="c-lbl">Email</div><div class="c-val"><a href="mailto:urjaprajapati1999@gmail.com">urjaprajapati1999@gmail.com</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">📱</div>
+          <div><div class="c-lbl">Phone</div><div class="c-val"><a href="tel:6477415153">647-741-5153</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">💼</div>
+          <div><div class="c-lbl">LinkedIn</div><div class="c-val"><a href="https://linkedin.com/in/urja-prajapati-698570233" target="_blank">urja-prajapati-698570233</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">📍</div>
+          <div><div class="c-lbl">Location</div><div class="c-val">Brampton, Ontario, Canada</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-inner">
+    <div class="sec-label">02 — Expertise</div>
+    <h2 class="sec-title">What I Do</h2>
+    <div class="skills-wrap">
+      <div class="sk fi"><span class="sk-num">01</span><div class="sk-cat">Design & Build</div><div class="sk-name">WordPress & Builders</div><div class="sk-tags"><span class="tag">Elementor</span><span class="tag">Bricks</span><span class="tag">Oxygen</span><span class="tag">Breakdance</span><span class="tag">Divi</span><span class="tag">Avada</span><span class="tag">WPBakery</span><span class="tag">Webflow</span><span class="tag">Joomla</span></div></div>
+      <div class="sk fi"><span class="sk-num">02</span><div class="sk-cat">Frontend</div><div class="sk-name">Code & Frameworks</div><div class="sk-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React.js</span><span class="tag">SCSS</span><span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span><span class="tag">jQuery</span></div></div>
+      <div class="sk fi"><span class="sk-num">03</span><div class="sk-cat">Conversion</div><div class="sk-name">CRO & A/B Testing</div><div class="sk-tags"><span class="tag">A/B Testing</span><span class="tag">Google Optimize</span><span class="tag">VWO</span><span class="tag">Optimizely</span><span class="tag">Hotjar</span><span class="tag">Clarity</span><span class="tag">Mouseflow</span></div></div>
+      <div class="sk fi"><span class="sk-num">04</span><div class="sk-cat">Design</div><div class="sk-name">UI/UX & Figma</div><div class="sk-tags"><span class="tag">Figma</span><span class="tag">Adobe XD</span><span class="tag">Pixel-Perfect</span><span class="tag">Design Systems</span><span class="tag">Component UI</span></div></div>
+      <div class="sk fi"><span class="sk-num">05</span><div class="sk-cat">Performance</div><div class="sk-name">Speed & Vitals</div><div class="sk-tags"><span class="tag">Core Web Vitals</span><span class="tag">Page Speed</span><span class="tag">Cross-Browser</span><span class="tag">Accessibility</span><span class="tag">WCAG</span></div></div>
+      <div class="sk fi"><span class="sk-num">06</span><div class="sk-cat">Analytics</div><div class="sk-name">SEO & Tracking</div><div class="sk-tags"><span class="tag">Technical SEO</span><span class="tag">Schema Markup</span><span class="tag">GA4</span><span class="tag">GTM</span><span class="tag">Event Tracking</span><span class="tag">Sitemaps</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="sec-inner">
+    <div class="sec-label">03 — Work</div>
+    <h2 class="sec-title">Past Projects</h2>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-inner">
+    <div class="sec-label">04 — Journey</div>
+    <h2 class="sec-title">Experience</h2>
+    <div class="exp-wrap">
+
+      <div class="exp-item">
+        <div class="exp-period">July 2025 – Feb 2026</div>
+        <div class="exp-role">Web Designer & CRO Specialist</div>
+        <div class="exp-co">Hunani Infotech</div>
+        <ul class="exp-list">
+          <li>Designed and developed responsive, high-performance websites using Elementor, Bricks, and Webflow</li>
+          <li>Led A/B and multivariate tests using Optimize, VWO, and Optimizely, increasing conversions across multiple funnels</li>
+          <li>Analyzed heatmaps and session recordings with Hotjar, Clarity, and Mouseflow to uncover UX friction points</li>
+          <li>Built pixel-perfect pages from Figma/XD using HTML5, CSS3, SCSS, and JavaScript</li>
+          <li>Developed SEO-ready landing pages meeting Core Web Vitals and accessibility standards</li>
+          <li>Implemented GA4, GTM, and event tracking setups for data-driven decision-making</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">August 2023 – May 2025</div>
+        <div class="exp-role">Web Designer</div>
+        <div class="exp-co">Olixlab</div>
+        <ul class="exp-list">
+          <li>Designed and developed 20+ custom WordPress websites using Elementor, Bricks, Oxygen, Breakdance, and Joomla</li>
+          <li>Created Figma-based UI layouts and implemented responsive designs with HTML5, CSS3, JavaScript, and Tailwind CSS</li>
+          <li>Performed A/B tests on CTAs and landing pages to boost conversion metrics and user engagement</li>
+          <li>Enhanced site speed, accessibility, and SEO using performance optimization best practices</li>
+          <li>Integrated forms and plugins: Gravity Forms, Ninja Forms, CF7, and WooCommerce components</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">February 2023 – August 2023</div>
+        <div class="exp-role">Web Designer</div>
+        <div class="exp-co">Sparkle Infotech</div>
+        <ul class="exp-list">
+          <li>Built 12+ responsive WordPress websites using Elementor, Divi, Avada, and WPBakery for education, e-commerce, and service industries</li>
+          <li>Converted Figma/Adobe XD designs into cross-browser compatible pages using HTML5, CSS3, SCSS, Bootstrap, and jQuery</li>
+          <li>Developed interactive UI elements (sliders, video banners, accordions) and custom email templates</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">Oct 2022 – Dec 2022</div>
+        <div class="exp-role">Frontend Developer</div>
+        <div class="exp-co">Bigscal Technologies Pvt. Ltd.</div>
+        <ul class="exp-list">
+          <li>Developed responsive React.js, HTML, CSS, and JavaScript interfaces aligned with design specifications</li>
+          <li>Participated in Google Optimize A/B tests to evaluate layout variations for UX and SEO improvements</li>
+          <li>Built interactive components using jQuery, Slick, Splide, and Owl Carousel</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">Feb 2022 – Oct 2022</div>
+        <div class="exp-role">Web Designer & CRO Intern</div>
+        <div class="exp-co">Bigscal Technologies Pvt. Ltd.</div>
+        <ul class="exp-list">
+          <li>Supported CRO experiments and A/B testing setup to improve UX and user journey performance</li>
+          <li>Built responsive UI components with HTML5, CSS3, and JavaScript under senior developer guidance</li>
+          <li>Assisted in UX audits, heatmap analysis, and reporting activities</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs">
+  <div class="sec-inner">
+    <div class="sec-label">05 — Education & Certifications</div>
+    <h2 class="sec-title">Credentials</h2>
+    <div class="cert-grid">
+      <div class="cert fi">
+        <div class="cert-ico">🎓</div>
+        <div><div class="cert-name">MCA — Master of Computer Applications</div><div class="cert-src">Veer Narmad South Gujarat University · 2019–2022</div></div>
+      </div>
+      <div class="cert fi">
+        <div class="cert-ico">🎓</div>
+        <div><div class="cert-name">BCA — Bachelor of Computer Applications</div><div class="cert-src">Sutex Bank College · 2017–2019</div></div>
+      </div>
+      <div class="cert fi">
+        <div class="cert-ico">🏅</div>
+        <div><div class="cert-name">Introduction to Generative AI</div><div class="cert-src">Coursera — Google Cloud</div></div>
+      </div>
+      <div class="cert fi">
+        <div class="cert-ico">🏅</div>
+        <div><div class="cert-name">Develop a Company Website with Wix</div><div class="cert-src">Coursera</div></div>
+      </div>
+      <div class="cert fi">
+        <div class="cert-ico">🏅</div>
+        <div><div class="cert-name">AI Image Generation: Basics & Applications</div><div class="cert-src">Simplilearn</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="sec-inner">
+    <div class="sec-label" style="justify-content:center">Let's Build Together</div>
+    <h2 class="sec-title" style="text-align:center;max-width:700px;margin:0 auto 24px">Ready to Create Something Great?</h2>
+    <p>Let's create a high-performing website that converts. Available for freelance projects and full-time roles.</p>
+    <div class="cta-btns">
+      <a href="mailto:urjaprajapati1999@gmail.com" class="btn-primary">Get In Touch →</a>
+      <a href="https://linkedin.com/in/urja-prajapati-698570233" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Urja Prajapati &nbsp;·&nbsp; WordPress Designer &nbsp;·&nbsp; CRO Specialist &nbsp;·&nbsp; Frontend Developer</p>
+</footer>
+
+<script>
+// ─── CURSOR ───────────────────────────────────────────────────
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}animRing();
+document.querySelectorAll('a,button,.sk,.proj-card,.cert').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('hover');ring.classList.add('hover')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('hover');ring.classList.remove('hover')});
+});
+
+// ─── CANVAS PARTICLES ────────────────────────────────────────
+const canvas=document.getElementById('heroCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();
+window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset()}
+  reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.2+0.3;this.vx=(Math.random()-0.5)*0.3;this.vy=(Math.random()-0.5)*0.3;this.a=Math.random()*0.4+0.05}
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,92,53,${this.a})`;ctx.fill()}
+  update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset()}
+}
+for(let i=0;i<80;i++)particles.push(new Particle());
+function drawLines(){
+  for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+    const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(255,92,53,${0.03*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke()}
+  }
+}
+function animCanvas(){ctx.clearRect(0,0,W,H);drawLines();particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animCanvas)}
+animCanvas();
+
+// ─── MOBILE MENU ──────────────────────────────────────────────
+function toggleMenu(){
+  document.getElementById('burger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── PROJECTS DATA ────────────────────────────────────────────
+const projects=[
+  {url:'https://www.splashtop.com/',name:'Splashtop',tags:['SaaS','CRO','WordPress','A/B testing']},
+  {url:'https://www.insightly.com/',name:'Insightly CRM',tags:['CRM','SaaS','Landing Page','VWO','A/B testing']},
+  {url:'https://www.tenable.com/',name:'Tenable',tags:['CRM','Landing Page','VWO','A/B testing']},
+  {url:'https://www.7shifts.com/',name:'7shifts',tags:['CRM','VWO','A/B testing']},
+  {url:'https://www.awrusa.com/',name:'AWR USA',tags:['Corporate','HTML','CSS','A/B testing']},
+  {url:'https://app.neilpatel.com/en/ai-keyword-overview',name:'Neil Patel AI Tool',tags:['SEO Tool','SaaS','UI/UX']},
+  {url:'https://www.paycor.com/',name:'Paycor',tags:['HCM','Enterprise','CRO','Mutiny','A/B testing']},
+  {url:'https://www.downrighttile.com/',name:'Downright Tile',tags:['eCommerce','HTML','CSS']},
+  {url:'https://www.rapid7.com/',name:'Rapid7',tags:['Cybersecurity','VWO','A/B testing']},
+  {url:'https://www.zeffy.com/',name:'Zeffy',tags:['Non-Profit','Fundraising','webflow']},
+  {url:'https://detailxperts.com/',name:'DetailXperts',tags:['Franchise','WordPress','Elementor']},
+  {url:'https://www.socure.com/',name:'Socure',tags:['HTML','VWO','A/B testing']},
+  {url:'https://thekevjames.com/',name:'The Kev James',tags:['Personal Brand','Portfolio','Wordpress','Godaddy','Elementor']},
+  {url:'https://legerly.com/',name:'Legerly',tags:['Legal','WordPress']},
+  {url:'https://twotap.art/',name:'TwoTap Art',tags:['Art','eCommerce','Oxygen Bulider']},
+  {url:'https://mediationnorthwest.com/',name:'Mediation Northwest',tags:['Legal','WordPress','Backery Bulider']},
+  {url:'https://22carrots.com/',name:'22 Carrots',tags:['Food & Bev','Branding','WordPress','Elementor']},
+  {url:'https://climatwin.com/',name:'Climatwin',tags:['Climate Tech','Startup','Divi']},
+  {url:'https://democracyproject.io/',name:'Democracy Project',tags:['Civic Tech','Non-Profit','Backery Bulider']},
+  {url:'https://jonsmithsubsfranchise.com/',name:'Jon Smith Subs',tags:['Franchise','Food','Divi']},
+  {url:'https://exploreimagineland.com/',name:'Imagine Land',tags:['Education','WordPress']},
+  {url:'https://odesa.co/',name:'Odesa Co',tags:['Agency','Creative','Elementor']},
+  {url:'https://dev-website.xinthesys.com/home',name:'Xinthesys',tags:['Tech','Corporate','reactJS','Tailwind css']},
+  {url:'https://blooom.ae/',name:'Blooom AE',tags:['Lifestyle','eCommerce']},
+  {url:'https://fieldxperience.com/',name:'fieldxperience',tags:['Learning Playlist','WordPress','Elementor']},
+];
+
+function getDomain(url){try{return new URL(url).hostname.replace('www.','')}catch{return url}}
+
+const grid=document.getElementById('projGrid');
+projects.forEach((p,i)=>{
+  const card=document.createElement('div');
+  card.className='proj-card fi';
+  const shot=`https://s0.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=800&h=500`;
+  const tags=p.tags.map(t=>`<span class="ptag">${t}</span>`).join('');
+  card.innerHTML=`
+    <div class="proj-thumb">
+      <img src="${shot}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/800x500/141414/FF5C35?text=${encodeURIComponent(p.name)}'">
+      <div class="proj-overlay">
+        <a href="${p.url}" target="_blank" rel="noopener" class="visit-btn" onclick="event.stopPropagation()">Visit Site ↗</a>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="proj-name">${p.name}</div>
+      <div class="proj-domain">${getDomain(p.url)}</div>
+      <div class="proj-tags">${tags}</div>
+    </div>`;
+  card.addEventListener('click',e=>{if(!e.target.closest('a'))window.open(p.url,'_blank')});
+  grid.appendChild(card);
+});
+
+// ─── INTERSECTION OBSERVER ────────────────────────────────────
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+},{threshold:0.07,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fi,.exp-item').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
